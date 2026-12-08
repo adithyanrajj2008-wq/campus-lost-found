@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/browse", "destination": "/#/browse", "permanent": false },
+    { "source": "/rules", "destination": "/#/rules", "permanent": false },
+    { "source": "/me", "destination": "/#/me", "permanent": false },
+    { "source": "/report/:type", "destination": "/#/report/:type", "permanent": false },
+    { "source": "/item/:id", "destination": "/#/item/:id", "permanent": false }
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campus Lost &amp; Found</title>
+  <meta name="claude:search" content="A campus lost and found website where students post items they lost or found, browse and filter listings, and claim items by answering a finder's secret question. Warm light and dark themes with item cards, a guided three-step report form and an activity inbox with chat. Similar to a classifieds board or lost property office." />
+  <meta name="description" content="Lost something on campus? Post it, find it, and get it back safely." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme before paint (avoids a flash)
+    try { var t = localStorage.getItem('clf.theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="#/" class="brand" aria-label="Campus Lost and Found home">
+        <span class="brand__mark">🔎</span>
+        <span class="brand__name">Campus<b>Lost</b>&amp;Found</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/browse" data-nav="browse">Browse</a>
+        <a href="#/me" data-nav="me">My activity</a>
+        <a href="#/rules" data-nav="rules">Rules</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" data-action="theme" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="i-sun">☀️</span><span class="i-moon">🌙</span>
+        </button>
+        <a href="#/report/lost" class="btn btn--ghost btn--sm hide-sm">I lost something</a>
+        <a href="#/report/found" class="btn btn--accent btn--sm hide-sm">I found something</a>
+        <div id="userSlot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a href="#/" class="brand"><span class="brand__mark">🔎</span><span class="brand__name">Campus<b>Lost</b>&amp;Found</span></a>
+        <p class="muted small">The student-run way to reunite lost belongings with their owners.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#/browse">Browse items</a>
+        <a href="#/report/lost">Report a lost item</a>
+        <a href="#/report/found">Report a found item</a>
+        <a href="#/rules">Rules &amp; regulations</a>
+      </div>
+      <div>
+        <h4>Campus Security Office</h4>
+        <p class="small">📍 Ground floor, Admin Block (next to Gate 1)</p>
+        <p class="small">📞 +91 80 4000 1100</p>
+        <p class="small">🕗 Open 24×7 · Lost &amp; Found desk 8 AM – 8 PM</p>
+      </div>
+    </div>
+    <div class="wrap footer__note small muted">This website only connects students. The college is not responsible for loss of or damage to items.</div>
+  </footer>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="tabbar" aria-label="Quick actions">
+    <a href="#/" data-nav="home"><span>🏠</span>Home</a>
+    <a href="#/browse" data-nav="browse"><span>🔍</span>Browse</a>
+    <a href="#/report/found" class="tabbar__fab" aria-label="Report an item"><span>＋</span></a>
+    <a href="#/me" data-nav="me"><span>📥</span>Activity</a>
+    <a href="#/rules" data-nav="rules"><span>📜</span>Rules</a>
+  </nav>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
