@@ -467,3 +467,28 @@ textarea.input { min-height: 110px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Glitter ---------- */
+#glitter { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+
+/* Gold shimmer running through the headline word and the logo */
+.hero h1 .hl, .brand__name b {
+  background: linear-gradient(100deg, var(--primary) 0%, var(--primary) 38%, #FFD86B 48%, #FFF4C2 50%, #FFD86B 52%, var(--primary) 62%, var(--primary) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+.brand__name b {
+  background-image: linear-gradient(100deg, var(--accent) 0%, var(--accent) 38%, #FFD86B 48%, #FFF4C2 50%, #FFD86B 52%, var(--accent) 62%, var(--accent) 100%);
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* A light sweep across the main buttons */
+.btn--primary, .btn--accent { position: relative; overflow: hidden; }
+.btn--primary::after, .btn--accent::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg); animation: sweep 3.5s ease-in-out infinite; pointer-events: none;
+}
+@keyframes sweep { 0%, 60% { left: -60%; } 100% { left: 130%; } }
